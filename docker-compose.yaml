@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  whisper-service:
+    build: ./vad-system
+    ports:
+      - "5001:5000" # Expose if you need to test outside of Docker
+    # Add GPU support here later if you are using Nvidia drivers for Whisper
+
+  spring-backend:
+    build: ./echoradar
+    ports:
+      - "8080:8080"
+    depends_on:
+      - whisper-service
+    environment:
+      # Pass the Whisper URL to Spring Boot via env variables
+      - WHISPER_API_URL=http://whisper-service:5000
